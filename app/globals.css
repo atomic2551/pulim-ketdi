@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+
+  --color-bg: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-ink: #1b242e;
+  --color-muted: #525d69;
+  --color-line: #d9d4c9;
+  --color-brand: #0d5861;
+  --color-brand-soft: #e2eeed;
+  --color-call: #1c6b37;
+  --color-call-soft: #e3f1e7;
+  --color-done: #2a7a48;
+  --color-warn-bg: #fff1cc;
+  --color-warn-ink: #5f4200;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #12181d;
+    --color-surface: #1b232a;
+    --color-ink: #eef2f4;
+    --color-muted: #a9b4bd;
+    --color-line: #33404a;
+    --color-brand: #5cc3c9;
+    --color-brand-soft: #1d3436;
+    --color-call: #3fb36b;
+    --color-call-soft: #19301f;
+    --color-done: #4cc27a;
+    --color-warn-bg: #3a2f10;
+    --color-warn-ink: #ffd97a;
+  }
+}
+
+/* Katta shrift: 1rem = 18px, asosiy matn text-lg = ~20px. */
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
