@@ -94,7 +94,7 @@ try {
   await page.waitForFunction(() => document.querySelector("h1")?.textContent?.includes("Telegram"), { timeout: 5000 });
   ok(true, "bosh sahifadan Telegram holatiga o'tildi");
   await page.click("ol li:first-child input[type=checkbox]");
-  await page.waitForFunction(() => document.body.innerText.includes("1 / 8"), { timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(() => document.body.innerText.includes("1 / 9"), { timeout: 3000 }).catch(() => {});
   await page.reload({ waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector("ol li input:checked"), { timeout: 3000 }).catch(() => {});
   ok(await page.$eval("ol li:first-child input", (e) => e.checked), "belgilangan qadam qayta yuklashdan keyin saqlandi");

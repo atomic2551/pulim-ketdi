@@ -163,16 +163,8 @@ export function ArizaForm({ lang }: { lang: Lang }) {
         />
       </section>
 
-      <p className="text-base text-muted">{ui.storedLocally[lang]}</p>
-      <button
-        type="button"
-        onClick={clearAll}
-        className="min-h-12 w-full rounded-xl px-4 font-semibold text-muted underline underline-offset-4"
-      >
-        {ui.clearAll[lang]}
-      </button>
-
-      <div className="sticky bottom-0 -mx-4 border-t-2 border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      {/* Oddiy oqimda, sticky emas: klaviatura ochilganda maydonlarni to'smasligi uchun. */}
+      <div>
         <button
           type="button"
           onClick={doCopy}
@@ -187,6 +179,15 @@ export function ArizaForm({ lang }: { lang: Lang }) {
           {copy === "fail" ? ui.copyFail[lang] : copy === "ok" ? ui.copied[lang] : ""}
         </p>
       </div>
+
+      <p className="text-base text-muted">{ui.storedLocally[lang]}</p>
+      <button
+        type="button"
+        onClick={clearAll}
+        className="min-h-12 w-full rounded-xl px-4 font-semibold text-muted underline underline-offset-4"
+      >
+        {ui.clearAll[lang]}
+      </button>
     </div>
   );
 }

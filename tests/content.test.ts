@@ -51,6 +51,21 @@ describe("content.ts", () => {
     }
   });
 
+  it("qadamlar tartibi: APK'da dalil o'chirishdan oldin, Telegram'da seans 1-qadam", () => {
+    const steps = (id: string) => cases.find((c) => c.id === id)!.steps.map((s) => s.text);
+    const apk = steps("apk");
+    const evidence = apk.findIndex((t) => t.uz.includes("skrinshot") && t.ru.includes("скриншот"));
+    const remove = apk.findIndex((t) => t.uz.includes("Ilovalar") && t.ru.includes("Приложения"));
+    expect(evidence).toBeGreaterThanOrEqual(0);
+    expect(evidence).toBeLessThan(remove);
+
+    const tg = steps("telegram");
+    expect(tg[0].uz).toContain("seanslarni tugating");
+    expect(tg[0].ru).toContain("завершите другие сеансы");
+    expect(tg[1].uz).toContain("SMS-kod bilan qayta kiring");
+    expect(tg[1].ru).toContain("по SMS-коду");
+  });
+
   it("ilova sezgir ma'lumot so'ramaydi (matnlarda so'rov yo'q)", () => {
     const askRe = /(kiriting|kiritig|введите)\s.*(karta raqam|pin|parol|sms|номер карты|пароль|код)/i;
     for (const [path, t] of all.t) for (const l of LANGS) expect(String(t[l]), path).not.toMatch(askRe);

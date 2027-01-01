@@ -122,6 +122,13 @@ export const cases: Case[] = [
           ru: "С другого устройства проверьте последние операции по счёту.",
         },
       },
+      // Dalil ilova o'chirilishidan OLDIN saqlanadi: o'chirilgach, iz yo'qolishi mumkin.
+      {
+        text: {
+          uz: "Chek, xabar va raqamlarning skrinshotlarini saqlab qo'ying.",
+          ru: "Сохраните чеки и скриншоты сообщений и номеров.",
+        },
+      },
       {
         text: {
           uz: "Sozlamalar → Ilovalar bo'limidan notanish ilovani o'chiring.",
@@ -132,12 +139,6 @@ export const cases: Case[] = [
         text: {
           uz: "Toza qurilmadan bank, pochta va Telegram parollarini almashtiring.",
           ru: "С чистого устройства смените пароли банка, почты и Telegram.",
-        },
-      },
-      {
-        text: {
-          uz: "Chek, xabar va raqamlarning skrinshotlarini saqlab qo'ying.",
-          ru: "Сохраните чеки и скриншоты сообщений и номеров.",
         },
       },
       {
@@ -247,14 +248,20 @@ export const cases: Case[] = [
     steps: [
       {
         text: {
-          uz: "Yaqinlaringizga boshqa yo'l bilan yozing: mendan pul so'rasa, bermang.",
-          ru: "Другим способом напишите близким: если попросят денег — не давать.",
+          uz: "Kira olsangiz: Sozlamalar → Qurilmalar → boshqa seanslarni tugating.",
+          ru: "Если можете войти: Настройки → Устройства → завершите другие сеансы.",
         },
       },
       {
         text: {
-          uz: "Kira olsangiz: Sozlamalar → Qurilmalar → boshqa seanslarni tugating.",
-          ru: "Если можете войти: Настройки → Устройства → завершите другие сеансы.",
+          uz: "Akkauntdan chiqarilgan bo'lsangiz, SMS-kod bilan qayta kiring va kodni hech kimga aytmang.",
+          ru: "Если вас выкинуло из аккаунта, войдите снова по SMS-коду и никому его не сообщайте.",
+        },
+      },
+      {
+        text: {
+          uz: "Yaqinlaringizga boshqa yo'l bilan yozing: mendan pul so'rasa, bermang.",
+          ru: "Другим способом напишите близким: если попросят денег — не давать.",
         },
       },
       {
